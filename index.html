@@ -135,5 +135,11 @@ function position(e){const rect=canvas.getBoundingClientRect();return {x:e.clien
 canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')point=position(e);});
 canvas.addEventListener('pointerdown',e=>{unlockAudio();point=position(e);if(e.pointerType==='touch')canvas.setPointerCapture(e.pointerId);if(!paused&&(cursor==='dart'||e.pointerType==='touch'))hit(point.x,point.y);});
 canvas.addEventListener('pointerup',e=>{if(e.pointerType==='touch')point=null;});canvas.addEventListener('pointercancel',()=>{point=null;});canvas.addEventListener('pointerleave',()=>{point=null;});
-document.querySelector('#settings').onclick=()=>{unlockAudio();paused=true;point=null;panel.showModal();};document.querySelector('#done').onclick=()=>panel.close();panel.addEventListener('close',()=>{cursor=document.querySelector('#cursor').value;sound=document.querySelector('#sound').checked;difficulty=document.querySelector('#difficulty').value;windLeft=0;windWait=rand(2,5);windNote.hidden=true;paused=false;point=null;last=0;});document.addEventListener('pointerdown',unlockAudio,{once:true});document.addEventListener('visibilitychange',()=>{last=0;point=null;});resize();requestAnimationFrame(frame);
+document.querySelector('#settings').onclick=()=>{unlockAudio();paused=true;point=null;panel.showModal();};document.querySelector('#done').onclick=()=>panel.close();panel.addEventListener('close',()=>{cursor=document.querySelector('#cursor').value;sound=document.querySelector('#sound').checked;difficulty=document.querySelector('#difficulty').value;windLeft=0;windWait=rand(2,5);windNote.hidden=true;paused=false;point=null;last=0;});document.addEventListener('click',()=>{if(audio&&audio.state!=='running')unlockAudio();},true);
+document.addEventListener('touchend',()=>{if(audio&&audio.state!=='running')unlockAudio();},true);
+document.querySelector('#startGame').onclick=async()=>{
+ const button=document.querySelector('#startGame');button.disabled=true;
+ await Promise.race([unlockAudio(),new Promise(resolve=>setTimeout(resolve,1000))]);
+ document.querySelector('#welcome').hidden=true;paused=false;last=0;point=null;
+};document.addEventListener('visibilitychange',()=>{last=0;point=null;});resize();requestAnimationFrame(frame);
 </script><script async src="https://telegram.org/js/telegram-web-app.js" onload="if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}"></script></body></html>
