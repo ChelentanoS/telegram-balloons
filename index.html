@@ -2,9 +2,20 @@
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#d9f2ff"><title>Кульки</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,"Segoe UI",sans-serif;color:#35546a;background:#d9f2ff}body{height:100dvh}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:none}header{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:#fff4d9;box-shadow:0 2px 8px #57788a22}h1{font-size:clamp(19px,5vw,26px);margin:0}#score{font-size:20px;font-weight:700;color:#52748a;white-space:nowrap}button,select{font:inherit;color:inherit}button{border:0;border-radius:14px;background:#bde6d4;padding:10px 14px;font-weight:650;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #5489d6;outline-offset:2px}dialog{border:0;border-radius:22px;background:#fff5df;color:#35546a;padding:24px;width:min(360px,92vw);box-shadow:0 12px 45px #26485c55}dialog::backdrop{background:#35546a55}dialog h2{margin:0 0 16px;font-size:22px}.caption{font-weight:700;margin-bottom:8px}label{display:flex;align-items:center;gap:9px;margin:10px 0}input{accent-color:#468c77;width:19px;height:19px}select{background:white;border:1px solid #bdd2d9;border-radius:10px;width:100%;padding:10px;margin:4px 0 12px}#done{width:100%;margin-top:10px}
-#finish[hidden]{display:none}#finish{position:absolute;inset:0;display:grid;place-items:center;background:#29476530;padding:20px}#finish .card{background:#fff5df;border-radius:24px;padding:24px;text-align:center;box-shadow:0 8px 32px #35546a33}#finish h2{margin:0 0 8px}#finalScore{font-size:clamp(32px,8vw,56px);font-weight:800;color:#52748a;margin:8px 0 16px}#windNote{position:absolute;left:12px;top:var(--bar-height,64px);font-size:14px;color:#52748a;pointer-events:none;padding:6px 10px}#windNote[hidden]{display:none}#welcome[hidden]{display:none}#welcome{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:#d9f2ff;padding:20px}#welcome .card{background:#fff5df;border-radius:24px;padding:26px;text-align:center;max-width:340px;box-shadow:0 8px 32px #35546a33}#welcome h2{margin:0 0 10px}#welcome p{margin:0 0 18px}#startGame{font-size:18px;padding:12px 24px}</style></head><body>
+#finish[hidden]{display:none}#finish{position:absolute;inset:0;display:grid;place-items:center;background:#29476530;padding:20px}#finish .card{background:#fff5df;border-radius:24px;padding:24px;text-align:center;box-shadow:0 8px 32px #35546a33}#finish h2{margin:0 0 8px}#finalScore{font-size:clamp(32px,8vw,56px);font-weight:800;color:#52748a;margin:8px 0 16px}#windNote{position:absolute;left:12px;top:var(--bar-height,64px);font-size:14px;color:#52748a;pointer-events:none;padding:6px 10px}#windNote[hidden]{display:none}#welcome[hidden]{display:none}#welcome{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:#d9f2ff;padding:20px}#welcome .card{background:#fff5df;border-radius:24px;padding:26px;text-align:center;max-width:340px;box-shadow:0 8px 32px #35546a33}#welcome h2{margin:0 0 10px}#welcome p{margin:0 0 18px}#startGame{font-size:18px;padding:12px 24px}
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{position:relative;height:100%;height:var(--tg-viewport-height,100dvh)}
+#sky{position:fixed;inset:0;width:100%;height:100%;height:var(--tg-viewport-height,100dvh);touch-action:none;overscroll-behavior:none}
+header{padding:calc(8px + max(env(safe-area-inset-top,0px),var(--tg-safe-area-inset-top,0px),var(--tg-content-safe-area-inset-top,0px))) max(14px,env(safe-area-inset-right,0px),var(--tg-content-safe-area-inset-right,0px)) 8px max(14px,env(safe-area-inset-left,0px),var(--tg-content-safe-area-inset-left,0px))}
+button,select{min-height:44px;touch-action:manipulation}
+dialog{width:min(360px,calc(100vw - 24px));max-height:calc(100% - 24px);overflow:auto;overscroll-behavior:contain;padding:20px}
+.settingField{min-width:0}.settingField label{display:block;margin:0 0 4px;font-weight:700}
+#finish,#welcome{padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+@media(max-width:420px){header{gap:6px}h1{font-size:20px}header button{padding:8px 12px}dialog{padding:16px}#welcome .card,#finish .card{padding:18px;max-width:100%}}
+@media(max-height:480px) and (min-width:480px){header{padding-top:calc(3px + max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset-top,0px)));padding-bottom:3px}h1{font-size:18px}header button{min-height:38px;padding:5px 12px}dialog[open]{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;align-items:center;width:min(540px,calc(100vw - 24px));padding:12px 18px}dialog h2,dialog label,dialog #done{grid-column:1/-1}dialog h2{margin:0;font-size:19px}dialog label{margin:2px 0}dialog select{margin:0}dialog #done{margin:0}}
+</style></head><body>
 <canvas id="sky" aria-label="Повітряні кульки"></canvas><header id="bar"><h1>🎈 Кульки</h1><button id="settings" type="button">Меню</button></header>
-<dialog id="panel"><h2>Налаштування</h2><div class="caption">Курсор</div><select id="cursor"><option value="laser">Лазер</option><option value="dart">Дротик</option></select><div class="caption">Складність</div><select id="difficulty"><option value="easy">Легка</option><option value="medium">Середня</option><option value="hard">Висока з вітром</option></select><label><input id="sound" type="checkbox" checked> Звуки лопання</label><button id="done" type="button">Грати</button></dialog>
+<dialog id="panel"><h2>Налаштування</h2><div class="settingField"><label for="cursor">Курсор</label><select id="cursor"><option value="laser">Лазер</option><option value="dart">Дротик</option></select></div><div class="settingField"><label for="difficulty">Складність</label><select id="difficulty"><option value="easy">Легка</option><option value="medium">Середня</option><option value="hard">Висока з вітром</option></select></div><label><input id="sound" type="checkbox" checked> Звуки лопання</label><button id="done" type="button">Грати</button></dialog>
 <div id="welcome"><div class="card"><h2>🎈 Кульки</h2><p>Натисни, щоб почати гру й увімкнути звук.</p><button id="startGame" type="button">Почати гру</button></div></div><div id="windNote" hidden></div><div id="finish" hidden><div class="card"><h2>🎆 Раунд завершено!</h2><div>Твої очки</div><div id="finalScore"></div><button id="again" type="button">Грати знову</button></div></div>
 <script>
 'use strict';
@@ -18,8 +29,31 @@ let windLeft=0,windDuration=1,windWait=3,windPower=0;
 const TOTAL=100,finishPanel=document.querySelector('#finish'),windNote=document.querySelector('#windNote');
 const palette=[['#a92d58','#f45b88','#ffb2c8'],['#b75b22','#ff983d','#ffdc87'],['#087d77','#31c9ad','#a9f2d5'],['#2856b5','#598ff4','#b3d8ff'],['#6739a8','#a379e5','#e0c5ff'],['#b83732','#f15d50','#ffbaa0']];
 const rand=(a,b)=>a+Math.random()*(b-a);
-function resize(){const box=canvas.getBoundingClientRect();W=box.width;H=box.height;dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);playTop=bar.getBoundingClientRect().height;for(const b of balloons)b.x=Math.max(b.r,Math.min(W-b.r,b.x));}
-new ResizeObserver(resize).observe(canvas);
+function resize(){
+ const box=canvas.getBoundingClientRect(),w=box.width,h=box.height,ratio=Math.min(window.devicePixelRatio||1,2);
+ if(w<=0||h<=0)return;
+ const changed=W!==w||H!==h||dpr!==ratio;W=w;H=h;dpr=ratio;
+ if(changed){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
+ playTop=bar.getBoundingClientRect().height;
+ if(difficulty!=='hard')for(const b of balloons)b.x=Math.max(b.r,Math.min(W-b.r,b.x));
+}
+const sizeObserver=new ResizeObserver(resize);sizeObserver.observe(canvas);sizeObserver.observe(bar);
+window.addEventListener('resize',resize);window.addEventListener('orientationchange',resize);
+if(window.visualViewport)window.visualViewport.addEventListener('resize',resize);
+function initTelegramLayout(){
+ const app=window.Telegram&&window.Telegram.WebApp;if(!app)return;
+ app.ready();app.expand();
+ if(app.onEvent)for(const event of ['viewportChanged','safeAreaChanged','contentSafeAreaChanged'])app.onEvent(event,resize);
+ requestAnimationFrame(resize);
+}
+function setGameSwipes(active){
+ const app=window.Telegram&&window.Telegram.WebApp;if(!app)return;
+ try{
+  if(app.isVersionAtLeast&&!app.isVersionAtLeast('7.7'))return;
+  if(active&&typeof app.disableVerticalSwipes==='function')app.disableVerticalSwipes();
+  if(!active&&typeof app.enableVerticalSwipes==='function')app.enableVerticalSwipes();
+ }catch(_){}
+}
 function ellipse(x,y,rx,ry,fill,rotation=0){ctx.beginPath();ctx.ellipse(x,y,rx,ry,rotation,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();}
 function line(p,color,width){ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.stroke();}
 function add(){const r=Math.min(W/5,rand(34,52));balloons.push({x:rand(r+4,Math.max(r+4,W-r-4)),y:H+r,r,speed:rand(35,58),phase:rand(0,6.28),tone:Math.floor(rand(0,palette.length)),kind:Math.floor(rand(0,3))});}
@@ -63,7 +97,7 @@ function popSound(){
   src.onended=()=>{src.disconnect();gain.disconnect();};src.start();
  }catch(_){}
 }
-function hit(x,y){for(let i=balloons.length-1;i>=0;i--){const b=balloons[i],dx=(x-b.x)/b.r,dy=(y-b.y)/(b.r*1.12);if(dx*dx+dy*dy<=1){balloons.splice(i,1);score++;bursts.push({x:b.x,y:b.y,color:palette[b.tone][1],age:0,angles:Array.from({length:12},()=>rand(0,Math.PI*2))});popSound();return;}}}
+function hit(x,y){for(let i=balloons.length-1;i>=0;i--){const b=balloons[i];let bx=b.x;if(difficulty==='hard'&&W>0)bx+=Math.round((x-b.x)/W)*W;const dx=(x-bx)/b.r,dy=(y-b.y)/(b.r*1.12);if(dx*dx+dy*dy<=1){balloons.splice(i,1);score++;bursts.push({x:bx,y:b.y,color:palette[b.tone][1],age:0,angles:Array.from({length:12},()=>rand(0,Math.PI*2))});popSound();return;}}}
 function background(){if(H<=0)return;const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#cdeaff');sky.addColorStop(1,'#e8f8ff');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);for(const [fx,fy,s] of [[.12,.22,.8],[.52,.15,1],[.88,.35,.75],[.28,.65,.65],[.73,.75,.8]]){const x=fx*W,y=fy*H;ellipse(x,y,50*s,13*s,'#ffffff66');ellipse(x-12*s,y-12*s,22*s,20*s,'#ffffff66');ellipse(x+17*s,y-8*s,19*s,16*s,'#ffffff66');}}
 function drawPointer(){if(!point||point.y<playTop)return;ctx.save();ctx.translate(point.x,point.y);if(cursor==='laser'){ctx.shadowColor='#ff435b';ctx.shadowBlur=8;line([0,0,40,26],'#ff435baa',3);ellipse(0,0,4,4,'#ff314c');ctx.shadowBlur=0;ellipse(0,0,1.7,1.7,'#fff');}else{ctx.rotate(.59);line([0,0,0,17],'#536674',1.8);ctx.beginPath();ctx.moveTo(0,8);ctx.lineTo(-4,24);ctx.lineTo(4,24);ctx.closePath();ctx.fillStyle='#a5b6c4';ctx.fill();ellipse(0,28,5,10,'#f68c45');ctx.beginPath();ctx.moveTo(0,33);ctx.lineTo(-11,43);ctx.lineTo(-8,51);ctx.lineTo(0,45);ctx.lineTo(9,51);ctx.lineTo(11,42);ctx.closePath();ctx.fillStyle='#eb5687';ctx.fill();}ctx.restore();}
 function firework(){
@@ -75,7 +109,7 @@ function firework(){
  }
 }
 function finishRound(){
- finished=true;point=null;windNote.hidden=true;
+ finished=true;point=null;windNote.hidden=true;setGameSwipes(false);
  document.querySelector('#finalScore').textContent='★ '+score+' / '+TOTAL;
  finishPanel.hidden=false;fireTimer=0;
  for(let i=0;i<3;i++)firework();
@@ -85,7 +119,7 @@ function restart(){
  finished=false;paused=false;point=null;last=0;windLeft=0;windWait=rand(2,5);
  windNote.hidden=true;finishPanel.hidden=true;
 }
-document.querySelector('#again').onclick=restart;
+document.querySelector('#again').onclick=()=>{setGameSwipes(true);restart();};
 function frame(ms){
  const dt=last?Math.min(.05,(ms-last)/1000):0;last=ms;const t=ms/1000;
  if(!paused&&!finished&&W>0&&H>0){
@@ -110,7 +144,7 @@ function frame(ms){
    else b.x=Math.max(b.r,Math.min(W-b.r,b.x));
   }
   balloons=balloons.filter(b=>b.y+b.r*2.5>playTop);
-  if(point&&point.type!=='touch'&&cursor==='laser'&&point.y>=playTop)hit(point.x,point.y);
+  if(point&&cursor==='laser'&&(point.type!=='touch'||touchPointer!==null)&&point.y>=playTop)hit(point.x,point.y);
   for(const b of bursts)b.age+=dt;bursts=bursts.filter(b=>b.age<.42);
   if(spawned===TOTAL&&balloons.length===0&&W>0&&H>0)finishRound();
  }
@@ -131,15 +165,45 @@ function frame(ms){
  }
  requestAnimationFrame(frame);
 }
+let touchPointer=null,trailPoint=null;
 function position(e){const rect=canvas.getBoundingClientRect();return {x:e.clientX-rect.left,y:e.clientY-rect.top,type:e.pointerType};}
-canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')point=position(e);});
-canvas.addEventListener('pointerdown',e=>{unlockAudio();point=position(e);if(e.pointerType==='touch')canvas.setPointerCapture(e.pointerId);if(!paused&&(cursor==='dart'||e.pointerType==='touch'))hit(point.x,point.y);});
-canvas.addEventListener('pointerup',e=>{if(e.pointerType==='touch')point=null;});canvas.addEventListener('pointercancel',()=>{point=null;});canvas.addEventListener('pointerleave',()=>{point=null;});
+function swipeTo(next){
+ if(!trailPoint||cursor!=='laser'||paused||finished){trailPoint=next;return;}
+ const dx=next.x-trailPoint.x,dy=next.y-trailPoint.y;
+ const steps=Math.min(40,Math.max(1,Math.ceil(Math.hypot(dx,dy)/16)));
+ for(let i=1;i<=steps;i++){
+  const x=trailPoint.x+dx*i/steps,y=trailPoint.y+dy*i/steps;
+  if(y>=playTop&&y<=H&&x>=0&&x<=W)hit(x,y);
+ }
+ trailPoint=next;
+}
+canvas.addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch'){
+  if(e.pointerId!==touchPointer)return;
+  const next=position(e);swipeTo(next);point=next;
+ }else point=position(e);
+});
+canvas.addEventListener('pointerdown',e=>{
+ unlockAudio();if(paused||finished)return;
+ const p=position(e);
+ if(e.pointerType==='touch'){
+  if(touchPointer!==null)return;
+  touchPointer=e.pointerId;trailPoint=p;canvas.setPointerCapture(e.pointerId);
+ }
+ point=p;
+ if(p.y>=playTop&&(cursor==='dart'||e.pointerType==='touch'))hit(p.x,p.y);
+});
+function endTouch(e){
+ if(e.pointerId===touchPointer){touchPointer=null;trailPoint=null;point=null;}
+}
+canvas.addEventListener('pointerup',endTouch);canvas.addEventListener('pointercancel',endTouch);
+canvas.addEventListener('lostpointercapture',endTouch);
+canvas.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')point=null;});
 document.querySelector('#settings').onclick=()=>{unlockAudio();paused=true;point=null;panel.showModal();};document.querySelector('#done').onclick=()=>panel.close();panel.addEventListener('close',()=>{cursor=document.querySelector('#cursor').value;sound=document.querySelector('#sound').checked;difficulty=document.querySelector('#difficulty').value;windLeft=0;windWait=rand(2,5);windNote.hidden=true;paused=false;point=null;last=0;});document.addEventListener('click',()=>{if(audio&&audio.state!=='running')unlockAudio();},true);
 document.addEventListener('touchend',()=>{if(audio&&audio.state!=='running')unlockAudio();},true);
 document.querySelector('#startGame').onclick=async()=>{
  const button=document.querySelector('#startGame');button.disabled=true;
  await Promise.race([unlockAudio(),new Promise(resolve=>setTimeout(resolve,1000))]);
- document.querySelector('#welcome').hidden=true;paused=false;last=0;point=null;
+ document.querySelector('#welcome').hidden=true;paused=false;last=0;point=null;setGameSwipes(true);
 };document.addEventListener('visibilitychange',()=>{last=0;point=null;});resize();requestAnimationFrame(frame);
-</script><script async src="https://telegram.org/js/telegram-web-app.js" onload="if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}"></script></body></html>
+</script><script async src="https://telegram.org/js/telegram-web-app.js" onload="initTelegramLayout()"></script></body></html>
